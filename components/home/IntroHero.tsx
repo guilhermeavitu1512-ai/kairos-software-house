@@ -16,16 +16,17 @@ const FILM_WAIT_MS = 3000;
 
 // Built one after the other; Cássio comes last because the hero opens on it.
 const SITES = [
-  { id: "arara", name: "ARARA", note: "Nova venda: 2 camisetas" },
-  { id: "tony", name: "Tony Barber", note: "Novo agendamento: corte às 18h" },
-  { id: "blend", name: "Blend Burger", note: "Novo pedido: 2 burgers" },
-  { id: "vyne", name: "VYNE", note: "Nova venda na loja" },
-  { id: "cassio", name: "Cássio Franklin", note: "Novo agendamento: degradê às 10h" },
+  { id: "arara" },
+  { id: "tony" },
+  { id: "blend" },
+  { id: "vyne" },
+  { id: "cassio" },
 ];
 
 // Runs before hydration so skipped intros never show a black frame.
+// Phones skip the intro: whoever arrives on a phone sees what KAIROS does on the first screen.
 // The page waits hidden behind the film, so the phone never paints what nobody can see yet.
-const skipScript = `try{var d=document.documentElement.dataset;if(location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)d.introSkip="1";else d.introHold="1"}catch(e){}`;
+const skipScript = `try{var d=document.documentElement.dataset;if(location.hash||matchMedia("(prefers-reduced-motion: reduce), ${PHONE_QUERY}").matches)d.introSkip="1";else d.introHold="1"}catch(e){}`;
 const release = () => { delete document.documentElement.dataset.introHold; };
 
 // Plays on every full page load; moving between pages inside the site does not replay it.
@@ -184,10 +185,6 @@ export default function IntroHero() {
               </div>
             </div>
           </div>
-
-          <ul className={styles.notes} aria-hidden="true">
-            {SITES.map((site, index) => <li key={site.id} style={{ "--i": index } as CSSProperties}><b>{site.name[0]}</b><span><strong>{site.name}</strong>{site.note}</span></li>)}
-          </ul>
 
           <button className={styles.skip} type="button" onClick={finish}>Pular intro</button>
         </div>

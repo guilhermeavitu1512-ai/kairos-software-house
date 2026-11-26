@@ -9,11 +9,11 @@ import styles from "./HeroShowcase.module.css";
 
 // Cássio comes first: it is the site the intro phone lands on.
 const PROJECTS = [
-  { app: "Cássio Franklin", short: "Cássio", note: "Novo agendamento: degradê às 10h", image: "/portfolio/hero/cassio.webp", url: "https://cassiofranklin.vercel.app/" },
-  { app: "VYNE", short: "VYNE", note: "Nova venda na loja", image: "/portfolio/hero/vyne.webp", url: "https://vyne-relogios.vercel.app/" },
-  { app: "Blend Burger", short: "Blend", note: "Novo pedido: 2 burgers", image: "/portfolio/hero/blend.webp", url: "https://blend-burger-mocha.vercel.app/" },
-  { app: "Tony Barber", short: "Tony", note: "Novo agendamento: corte às 18h", image: "/portfolio/hero/tony.webp", url: "https://tonybarber.vercel.app/" },
-  { app: "ARARA", short: "ARARA", note: "Nova venda: 2 camisetas", image: "/portfolio/hero/arara.webp", url: "https://arara-roupas.vercel.app/" },
+  { app: "Cássio Franklin", short: "Cássio", image: "/portfolio/hero/cassio.webp" },
+  { app: "VYNE", short: "VYNE", image: "/portfolio/hero/vyne.webp" },
+  { app: "Blend Burger", short: "Blend", image: "/portfolio/hero/blend.webp" },
+  { app: "Tony Barber", short: "Tony", image: "/portfolio/hero/tony.webp" },
+  { app: "ARARA", short: "ARARA", image: "/portfolio/hero/arara.webp" },
 ];
 
 const SLIDE_MS = 4500;
@@ -37,7 +37,6 @@ export default function HeroShowcase({ phoneRef, visible, settled }: { phoneRef:
   const sectionRef = useRef<HTMLElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const swipeFrom = useRef<number | null>(null);
-  const project = PROJECTS[active];
 
   useEffect(() => {
     if (!settled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -96,11 +95,6 @@ export default function HeroShowcase({ phoneRef, visible, settled }: { phoneRef:
                 <Image src={item.image} alt={index === active ? `Site ${item.app} aberto no celular` : ""} fill priority unoptimized sizes="320px" draggable={false} />
               </div>
             ))}
-            <a key={project.app} className={styles.notice} href={project.url} target="_blank" rel="noopener noreferrer">
-              <b aria-hidden="true">{project.app[0]}</b>
-              <span><strong>{project.app}</strong>{project.note}</span>
-              <i aria-hidden="true">↗</i>
-            </a>
           </div>
         </div>
 

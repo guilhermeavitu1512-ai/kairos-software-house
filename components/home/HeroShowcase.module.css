@@ -35,15 +35,9 @@
 
 /* The intro phone lands on the slot; the others only open up around it afterwards. */
 .stage[data-settled="false"] .phone { opacity: 0; transform: none; }
-.stage[data-settled="false"] :is(.notice, .tabs) { visibility: hidden; opacity: 0; }
+.stage[data-settled="false"] .tabs { visibility: hidden; opacity: 0; }
 :global(html[data-intro-skip]) .stage .phone[data-slot="0"] { opacity: 1; }
 
-.notice { position: absolute; z-index: 4; right: -14%; bottom: 7%; left: -14%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 15px; background: rgba(12,16,26,.92); box-shadow: 0 18px 40px rgba(0,0,0,.55); color: #fff; font-size: 13px; line-height: 1.3; transform: translateZ(60px); animation: pop 520ms var(--ease) both; }
-.notice b { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--blue); color: #fff; font-size: 14px; transition: background-color 400ms ease-out; }
-.notice span { min-width: 0; flex: 1; }
-.notice strong { display: block; color: #c9d2e2; font-size: 11px; font-weight: 600; }
-.notice i { color: #c9d2e2; font-style: normal; }
-@keyframes pop { from { opacity: 0; transform: translate3d(0, 14px, 60px) scale(.96); } }
 
 .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: min(480px, 100%); transition: opacity 600ms ease-out; }
 .tabs button { display: grid; gap: 8px; min-height: 44px; padding: 8px 0 0; border: 0; background: none; color: #aeb5c1; font-size: 14px; font-weight: 500; cursor: pointer; transition: color 200ms ease-out; }
@@ -76,11 +70,9 @@
   .phone { border-width: 5px; border-radius: 26px; }
   .phone[data-slot="1"] { transform: translateX(58%) translateZ(-180px) rotateY(-26deg); }
   .phone[data-slot="-1"] { transform: translateX(-58%) translateZ(-180px) rotateY(26deg); }
-  .notice { right: -18%; bottom: 5%; left: -18%; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .primary, .secondary, .deck, .phone { transition: none; }
-  .notice { animation: none; }
   .tabs button[data-active="true"] .bar i { animation: none; transform: scaleX(1); }
 }

@@ -54,10 +54,10 @@ export function Pricing<Plan extends PricingPlan>({ plans, highlightId, badge, r
               {highlighted && <p className={styles.badge}>★ {badge}</p>}
               <h3>{plan.name}</h3>
               {plan.pricePrefix && <p className={styles.prefix}>{plan.pricePrefix}</p>}
-              <p className={styles.price}><strong>R$ {plan.upfront}</strong><small>{plan.installment ? "à vista" : "criação"}</small></p>
+              <p className={styles.price}><strong>R$ {plan.upfront}</strong><small>{plan.pricePrefix ? "criação" : "à vista"}</small></p>
               {plan.installment && <p className={styles.setup}>ou 12x de R$ {plan.installment} sem juros</p>}
               {plan.monthly && <p className={styles.monthly}>+ R$ {plan.monthly}/mês</p>}
-              {plan.delivery && <p className={styles.terms}>Pronto em {plan.delivery}</p>}
+              {plan.delivery && <p className={styles.terms}>{plan.delivery}</p>}
               <p className={styles.description}>{plan.description}</p>
               <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
               {plan.note && <p className={styles.note}>{plan.note}</p>}
