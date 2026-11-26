@@ -1,7 +1,8 @@
 /* Opening film: a system boots and builds a site. Each scene is driven by data-scene on .intro. */
-.intro { --mx: 0; --my: 0; position: fixed; z-index: 2000; inset: 0; overflow: hidden; background: #03050a; color: var(--paper); transition: background-color 700ms ease-out; animation: failsafe 0s linear 22s forwards; }
+.intro { --mx: 0; --my: 0; position: fixed; z-index: 2000; inset: 0; overflow: hidden; background: #03050a; color: var(--paper); transition: background-color 700ms ease-out; animation: failsafe 0s linear 25s forwards; }
 :global(html[data-intro-skip]) .intro { display: none; }
 @keyframes failsafe { to { visibility: hidden; } }
+:global(html[data-intro-hold]) :is(header, footer, section, aside) { visibility: hidden; }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 900ms ease-out; }
 .intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) canvas { opacity: .3; transition: opacity 1800ms ease-in-out 700ms; }
 .intro[data-scene="phone"] canvas { animation: halo 2800ms ease-in-out both; }
@@ -134,7 +135,6 @@
 
 @media (max-width: 760px) {
   .grid { background-size: 40px 40px; }
-  .rays i:nth-child(2) { display: none; }
   .line { top: 58%; font-size: 24px; }
   .line[data-line="third"] { bottom: 13%; }
   .boot { bottom: 16%; font-size: 11px; }
@@ -148,3 +148,53 @@
   .intro[data-scene="land"] .notes li:last-child { animation: noteIn 420ms cubic-bezier(.6,0,.8,.4) both; }
 }
 @keyframes noteSwap { 0%, 100% { opacity: 0; transform: translateY(12px); } 18%, 82% { opacity: 1; transform: none; } }
+
+.film { display: none; }
+
+/* Letters only exist on phones; there the name is built by the compositor instead of a canvas. */
+.letters { display: none; }
+
+/* Phones run the film on transform and opacity alone, which the GPU animates even while the processor is busy. */
+@media (max-width: 760px), (pointer: coarse) {
+  .intro canvas, .touch { display: none; }
+  .film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .intro[data-film] .film { opacity: 1; }
+  .intro[data-film] :is(.stage, .shock) { visibility: hidden; }
+  .intro[data-film][data-scene="phone"] .film { opacity: 0; transition: opacity 1200ms ease-in-out 1500ms; }
+  .intro[data-film][data-scene="land"] .film { opacity: 0; }
+  .stage, .intro:is([data-scene="word"], [data-scene="logo"], [data-scene="first"], [data-scene="second"]) .stage { transform: none; }
+  .aurora { translate: none; animation: none; opacity: 1; }
+  .aurora i { width: 90vmax; height: 90vmax; animation: none; }
+  .aurora i:nth-child(n + 2) { display: none; }
+  .grid { animation: none; }
+  .rays { width: 70vmax; height: 70vmax; margin: -35vmax 0 0 -35vmax; mix-blend-mode: normal; transition: opacity 1400ms ease-in-out; transform: none; }
+  .rays i:nth-child(1) { animation: none; }
+  .rays i:nth-child(2) { display: none; }
+  .intro[data-scene="phone"] .rays { top: 42%; opacity: 0; transform: none; }
+  .name { display: none; }
+  .letters { position: absolute; top: 42%; left: 0; display: flex; justify-content: center; width: 100%; margin: 0; color: #fff; font-family: var(--display); font-size: min(23vw, 270px); font-weight: 700; line-height: 1; transform: translateY(-50%); transition: opacity 700ms ease-in-out; }
+  .letters span { background: linear-gradient(180deg, #fff 26%, #d6e3ff 58%, #8fb3ff 92%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; transform: translateY(46px) scale(.82); }
+  .intro:is([data-scene="word"], [data-scene="logo"], [data-scene="first"], [data-scene="second"]) .letters span { animation: letterIn 1000ms cubic-bezier(.2,.9,.25,1) calc(var(--i) * 170ms + 150ms) both; }
+  .intro[data-scene="phone"] .letters, .intro[data-scene="land"] .letters { opacity: 0; }
+  .intro:is([data-scene="phone"], [data-scene="land"]) .letters span { opacity: 1; transform: none; }
+  .logo, .intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) .logo { filter: none; }
+  .line { text-shadow: none; }
+  .line span, .intro[data-scene="first"] .line[data-line="first"] span, .intro[data-scene="second"] .line[data-line="second"] span, .intro[data-scene="phone"] .line[data-line="third"] span { filter: none; }
+  .orbits { translate: none; }
+  .intro[data-scene="boot"] .orbits { opacity: .9; }
+  .orbits i:nth-child(n + 2) { display: none; }
+  .shock i { box-shadow: none; }
+  .shock i:nth-child(2) { display: none; }
+  .bloom { width: 90vmax; height: 90vmax; margin: -45vmax 0 0 -45vmax; }
+  .site { -webkit-mask-image: none; mask-image: none; opacity: 1; transform: translateY(-101%); }
+  .intro:is([data-scene="phone"], [data-scene="land"]) .site { animation-name: buildPhone; }
+  .scan { top: -100%; height: 100%; background: linear-gradient(transparent 97%, var(--blue-bright)); box-shadow: none; }
+  .intro:is([data-scene="phone"], [data-scene="land"]) .scan { animation-name: scanPhone; }
+  .glass { display: none; }
+  .body, .intro[data-scene="phone"] .body, .intro[data-scene="land"] .body { box-shadow: 0 0 44px rgba(92,132,255,.4); }
+  .notes li { box-shadow: none; background: #111a2e; }
+  .notes li, .intro[data-scene="phone"] .notes li { filter: none; }
+}
+@keyframes letterIn { from { opacity: 0; transform: translateY(46px) scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes buildPhone { to { transform: none; } }
+@keyframes scanPhone { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateY(100%); } }

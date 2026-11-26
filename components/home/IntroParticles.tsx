@@ -22,6 +22,7 @@ const SHEEN_WIDTH = 90;
 const TRAIL = "rgba(0,0,0,.24)";
 const FRAME_MS = 1000 / 60;
 const HALO = 46;
+const TOUCH_OR_SMALL = "(max-width: 760px), (pointer: coarse)";
 
 type Particle = { x: number; y: number; vx: number; vy: number; tx: number; ty: number; accent: boolean; seed: number; orbit: number; pull: number; drag: number };
 
@@ -85,6 +86,8 @@ export default function IntroParticles({ mode, shock, phone }: { mode: ParticleM
   }, [mode, shock]);
 
   useEffect(() => {
+    // Phones get the film in CSS alone: a canvas loop on the main thread stutters there.
+    if (window.matchMedia(TOUCH_OR_SMALL).matches) return;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
@@ -95,9 +98,8 @@ export default function IntroParticles({ mode, shock, phone }: { mode: ParticleM
     canvas.height = height * scale;
     context.scale(scale, scale);
 
-    const small = width < 760;
-    const count = small ? 1800 : 5200;
-    const dot = small ? 5 : 4.2;
+    const count = 5200;
+    const dot = 4.2;
     const particles: Particle[] = Array.from({ length: count }, () => {
       const seed = Math.random();
       const orbit = Math.random();
@@ -111,7 +113,7 @@ export default function IntroParticles({ mode, shock, phone }: { mode: ParticleM
     const family = getComputedStyle(document.documentElement).getPropertyValue("--display");
     document.fonts.load(`700 80px ${family}`).catch(() => undefined).finally(() => { word = wordPoints(width, height); });
 
-    const stars = Array.from({ length: small ? 60 : 130 }, () => ({ x: Math.random(), y: Math.random(), depth: 0.3 + Math.random() * 0.7, phase: Math.random() * 7 }));
+    const stars = Array.from({ length: 130 }, () => ({ x: Math.random(), y: Math.random(), depth: 0.3 + Math.random() * 0.7, phase: Math.random() * 7 }));
     const pointer = { x: -9999, y: -9999, vx: 0, vy: 0 };
     const blast = (x: number, y: number, force: number, reach: number) => {
       for (const particle of particles) {

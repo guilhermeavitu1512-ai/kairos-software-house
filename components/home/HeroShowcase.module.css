@@ -71,7 +71,7 @@
   .sub { margin: 10px auto 0; font-size: 16px; line-height: 1.35; }
   .actions { justify-content: center; margin-top: 14px; }
   .secondary { display: none; }
-  .glow { top: 68%; left: 50%; width: 110vw; filter: blur(80px); }
+  .glow { top: 68%; left: 50%; width: 130vw; background: radial-gradient(closest-side, var(--blue), transparent); filter: none; }
   .stage { gap: 14px; }
   .phone { border-width: 5px; border-radius: 26px; }
   .phone[data-slot="1"] { transform: translateX(58%) translateZ(-180px) rotateY(-26deg); }
