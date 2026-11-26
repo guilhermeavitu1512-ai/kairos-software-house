@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { sitePlans, type PlanId } from "@/data/pricing";
 import { ProblemFlowTrigger } from "@/components/kairos/problem-flow/ProblemFlow";
-import { Pricing } from "@/components/ui/pricing";
+import { Pricing, priceSummary } from "@/components/ui/pricing";
 import styles from "./Home.module.css";
 
 const NEEDS: { label: string; plan: PlanId }[] = [
   { label: "Ser encontrado e receber mensagens", plan: "simples" },
   { label: "Receber agendamentos", plan: "agendamento" },
   { label: "Receber pedidos ou vender", plan: "pedidos" },
+  { label: "Aparecer no Google e ter avaliações", plan: "presenca" },
 ];
 
 export default function PlanFinder() {
@@ -29,10 +30,15 @@ export default function PlanFinder() {
           highlightId={need ?? "agendamento"}
           badge={need ? "Indicado para você" : "Recomendado"}
           renderAction={(plan, highlighted) => (
-            <ProblemFlowTrigger className={styles.planCta} data-highlight={highlighted} subject={`${plan.name}: R$ ${plan.upfront} à vista ou 12x de R$ ${plan.installment}`} data-conversion="plan_contact" data-plan-id={plan.id}>{plan.cta} <span aria-hidden="true">→</span></ProblemFlowTrigger>
+            <ProblemFlowTrigger className={styles.planCta} data-highlight={highlighted} subject={`${plan.name}: ${priceSummary(plan)}`} data-conversion="plan_contact" data-plan-id={plan.id}>{plan.cta} <span aria-hidden="true">→</span></ProblemFlowTrigger>
           )}
         />
-        <p className={styles.planNote}>Sem mensalidade: hospedagem, suporte e até 2 pequenas alterações por mês já estão incluídos. Domínio próprio não incluído.</p>
+        <ul className={styles.planRules}>
+          <li><strong>O que o pagamento único cobre:</strong> a criação do site.</li>
+          <li><strong>R$ 29/mês</strong> nos três primeiros pacotes: hospedagem, suporte e 1 alteração pequena por mês. Domínio próprio não incluído.</li>
+          <li><strong>Já é cliente?</strong> Nada muda: você continua sem mensalidade. A regra nova vale para quem fechar a partir desta tabela.</li>
+          <li><strong>Cancelamento:</strong> sem multa, com aviso de 30 dias. O site sai da hospedagem da Kairos, mas você recebe os arquivos, e o domínio, se houver, continua no seu nome.</li>
+        </ul>
       </div>
     </section>
   );

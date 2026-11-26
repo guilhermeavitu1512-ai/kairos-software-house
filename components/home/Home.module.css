@@ -24,7 +24,9 @@
 .needs button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
 .planCta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: auto; border-radius: 10px; border: 1px solid var(--blue); color: var(--paper); font-size: 15px; font-weight: 600; }
 .planCta[data-highlight="true"] { background: var(--blue); color: #fff; }
-.planNote { margin: 18px 0 0; color: #929bab; font-size: 14px; }
+.planRules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; margin: 28px 0 0; padding: 20px 24px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; list-style: none; color: #aeb5c1; font-size: 14px; line-height: 1.55; }
+.planRules strong { color: var(--paper); font-weight: 600; }
+@media (max-width: 860px) { .planRules { grid-template-columns: 1fr; padding: 18px; } }
 
 /* FAQ */
 .faqGrid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; }

@@ -25,7 +25,7 @@ export const projectSteps = [
 ];
 
 export const commonQuestions = [
-  { question: "Tem mensalidade?", answer: "Não. Hospedagem, suporte e até 2 pequenas alterações por mês já estão incluídos. Funções novas e mudanças maiores são combinadas à parte. Domínio próprio não está incluído." },
+  { question: "Tem mensalidade?", answer: "Sim, para quem fecha a partir desta tabela. No Site simples, no Site com agendamento e no Sistema de pedidos são R$ 29/mês, com hospedagem, suporte e 1 alteração pequena por mês; o pagamento único cobre a criação. Na Presença completa são R$ 59/mês, com manutenção e domínio. Quem já é cliente continua sem mensalidade. Você cancela quando quiser, sem multa, com aviso de 30 dias: recebe os arquivos do site, e o domínio, se houver, fica no seu nome. Funções novas e mudanças maiores são combinadas à parte." },
   { question: "Posso dividir o pagamento?", answer: "Sim. Você paga à vista ou divide em até 12x sem juros." },
   { question: "Quanto tempo leva para o site ficar pronto?", answer: "O Site simples leva de 5 a 7 dias úteis após o recebimento de todo o conteúdo necessário. O Site com agendamento leva de 7 a 10 dias úteis, e o Sistema de pedidos, de 10 a 15 dias úteis." },
   { question: "Os projetos do portfólio são clientes reais?", answer: "Não. Cássio Franklin, Blend Burger, Tony Barber, VYNE e ARARA são projetos de demonstração da KAIROS, feitos para mostrar o que podemos construir. Preços e dados são ilustrativos." },

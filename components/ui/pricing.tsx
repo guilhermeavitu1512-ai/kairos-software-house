@@ -8,11 +8,20 @@ import styles from "./pricing.module.css";
 export interface PricingPlan {
   id: string;
   name: string;
+  pricePrefix?: string;
   upfront: string;
-  installment: string;
-  delivery: string;
+  installment?: string;
+  monthly?: string;
+  delivery?: string;
   description: string;
   features: readonly string[];
+  note?: string;
+}
+
+/** Resumo do preço em uma linha, usado na mensagem de contato. */
+export function priceSummary(plan: PricingPlan) {
+  const upfront = `${plan.pricePrefix ? `${plan.pricePrefix} ` : ""}R$ ${plan.upfront}${plan.installment ? ` à vista ou 12x de R$ ${plan.installment}` : ""}`;
+  return plan.monthly ? `${upfront} + R$ ${plan.monthly}/mês` : upfront;
 }
 
 interface PricingProps<Plan extends PricingPlan> {
@@ -32,7 +41,7 @@ export function Pricing<Plan extends PricingPlan>({ plans, highlightId, badge, r
       <div ref={gridRef} className={styles.grid}>
         {plans.map((plan, index) => {
           const highlighted = plan.id === highlightId;
-          const shift = index === 0 ? 24 : index === plans.length - 1 ? -24 : 0;
+          const shift = plans.length === 3 ? (index === 0 ? 24 : index === 2 ? -24 : 0) : 0;
           return (
             <m.article
               key={plan.id}
@@ -44,11 +53,14 @@ export function Pricing<Plan extends PricingPlan>({ plans, highlightId, badge, r
             >
               {highlighted && <p className={styles.badge}>★ {badge}</p>}
               <h3>{plan.name}</h3>
-              <p className={styles.price}><strong>R$ {plan.upfront}</strong><small>à vista</small></p>
-              <p className={styles.setup}>ou 12x de R$ {plan.installment} sem juros</p>
-              <p className={styles.terms}>Pronto em {plan.delivery}</p>
+              {plan.pricePrefix && <p className={styles.prefix}>{plan.pricePrefix}</p>}
+              <p className={styles.price}><strong>R$ {plan.upfront}</strong><small>{plan.installment ? "à vista" : "criação"}</small></p>
+              {plan.installment && <p className={styles.setup}>ou 12x de R$ {plan.installment} sem juros</p>}
+              {plan.monthly && <p className={styles.monthly}>+ R$ {plan.monthly}/mês</p>}
+              {plan.delivery && <p className={styles.terms}>Pronto em {plan.delivery}</p>}
               <p className={styles.description}>{plan.description}</p>
               <ul>{plan.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+              {plan.note && <p className={styles.note}>{plan.note}</p>}
               {renderAction(plan, highlighted)}
             </m.article>
           );
