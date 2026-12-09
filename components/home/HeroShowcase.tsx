@@ -74,7 +74,7 @@ export default function HeroShowcase({ phoneRef, visible, settled }: { phoneRef:
           <m.span variants={heroItem}>Você fecha.</m.span>
           <m.em variants={heroItem}>Seu site não.</m.em>
         </h1>
-        <m.p className={styles.sub} variants={heroItem}>Sites que atendem, agendam e vendem por você, a partir de R$&nbsp;79.</m.p>
+        <m.p className={styles.sub} variants={heroItem}>Sites que atendem, agendam e vendem por você, a partir de R$&nbsp;79 + R$&nbsp;29/mês.</m.p>
         <m.div className={styles.actions} variants={heroItem}>
           <ProblemFlowTrigger className={styles.primary}>Quero o meu <span aria-hidden="true">→</span></ProblemFlowTrigger>
           <a className={styles.secondary} href="#solucoes">Encontrar minha solução</a>

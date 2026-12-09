@@ -26,10 +26,10 @@ const SITES = [
 // Runs before hydration so skipped intros never show a black frame.
 // Phones skip the intro: whoever arrives on a phone sees what KAIROS does on the first screen.
 // The page waits hidden behind the film, so the phone never paints what nobody can see yet.
-const skipScript = `try{var d=document.documentElement.dataset;if(location.hash||matchMedia("(prefers-reduced-motion: reduce), ${PHONE_QUERY}").matches)d.introSkip="1";else d.introHold="1"}catch(e){}`;
+const skipScript = `try{var d=document.documentElement.dataset;if(location.hash||localStorage.getItem("kairos.intro")||matchMedia("(prefers-reduced-motion: reduce), ${PHONE_QUERY}").matches)d.introSkip="1";else d.introHold="1"}catch(e){}`;
 const release = () => { delete document.documentElement.dataset.introHold; };
 
-// Plays on every full page load; moving between pages inside the site does not replay it.
+// Plays once per browser (saved in localStorage); moving between pages inside the site does not replay it either.
 let played = false;
 
 type Scene = "boot" | "word" | "logo" | "first" | "second" | "phone" | "land" | "done";
@@ -76,6 +76,7 @@ export default function IntroHero() {
     timers.current.forEach(window.clearTimeout);
     timers.current = [];
     played = true;
+    try { localStorage.setItem("kairos.intro", "1"); } catch { /* sem armazenamento */ }
     release();
     document.body.style.overflow = "";
     setScene("done");

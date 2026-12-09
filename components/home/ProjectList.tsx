@@ -58,7 +58,8 @@ export default function ProjectList({ headingLevel = "h2" }: { headingLevel?: "h
     <section id="projetos" className={styles.section} aria-labelledby="projects-title">
       <div className={styles.shell}>
         <header className={styles.head}>
-          <Heading id="projects-title">Cinco projetos. Cinco sites no ar.</Heading>
+          <Heading id="projects-title">Veja como o seu pode ficar.</Heading>
+          <p className={styles.lead}>Sites de demonstração feitos pela KAIROS, todos no ar. Abra, mexa e teste como se fosse cliente.</p>
         </header>
 
         <div role="group" aria-label="Escolher projeto" className={styles.tabs}>
@@ -82,6 +83,7 @@ export default function ProjectList({ headingLevel = "h2" }: { headingLevel?: "h
 
         <div key={`${project.id}-info`} className={styles.info}>
           <div>
+            <p className={styles.demo}>Demonstração</p>
             <h3><Link href={project.url}>{project.name}</Link></h3>
             <p>{OUTCOMES[project.id] ?? project.description}</p>
           </div>

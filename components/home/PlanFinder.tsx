@@ -13,8 +13,13 @@ const NEEDS: { label: string; plan: PlanId }[] = [
   { label: "Aparecer no Google e ter avaliações", plan: "presenca" },
 ];
 
+// Os quatro pacotes ficam à vista, com a Presença completa em destaque; só as regras ficam em "ver detalhes".
 export default function PlanFinder() {
   const [need, setNeed] = useState<PlanId | null>(null);
+  const action = (plan: (typeof sitePlans)[number], highlighted: boolean) => (
+    <ProblemFlowTrigger className={styles.planCta} data-highlight={highlighted} subject={`${plan.name}: ${priceSummary(plan)}`} data-conversion="plan_contact" data-plan-id={plan.id}>{plan.cta} <span aria-hidden="true">→</span></ProblemFlowTrigger>
+  );
+  const choose = (plan: PlanId) => setNeed(plan);
   return (
     <section id="precos" className={styles.section} aria-labelledby="plans-title">
       <div className={styles.shell}>
@@ -23,22 +28,20 @@ export default function PlanFinder() {
           <h2 id="plans-title">O que o seu negócio precisa fazer?</h2>
         </header>
         <div className={styles.needs} role="group" aria-label="O que você precisa">
-          {NEEDS.map((item) => <button key={item.plan} type="button" aria-pressed={need === item.plan} onClick={() => setNeed(item.plan)}>{item.label}</button>)}
+          {NEEDS.map((item) => <button key={item.plan} type="button" aria-pressed={need === item.plan} onClick={() => choose(item.plan)}>{item.label}</button>)}
         </div>
-        <Pricing
-          plans={sitePlans}
-          highlightId={need ?? "agendamento"}
-          badge={need ? "Indicado para você" : "Recomendado"}
-          renderAction={(plan, highlighted) => (
-            <ProblemFlowTrigger className={styles.planCta} data-highlight={highlighted} subject={`${plan.name}: ${priceSummary(plan)}`} data-conversion="plan_contact" data-plan-id={plan.id}>{plan.cta} <span aria-hidden="true">→</span></ProblemFlowTrigger>
-          )}
-        />
+        <Pricing plans={sitePlans} highlightId={need ?? "presenca"} badge={need ? "Indicado para você" : "Mais completo"} renderAction={action} />
+        <details className={styles.moreDetails}>
+          <summary>O que a mensalidade cobre e como cancelar <span aria-hidden="true">+</span></summary>
+          <div className={styles.moreBody}>
         <ul className={styles.planRules}>
           <li><strong>O que o pagamento único cobre:</strong> a criação do site.</li>
           <li><strong>R$ 29/mês</strong> nos três primeiros pacotes: hospedagem, suporte e 1 alteração pequena por mês. Domínio próprio não incluído.</li>
           <li><strong>Já é cliente?</strong> Nada muda: você continua sem mensalidade. A regra nova vale para quem fechar a partir desta tabela.</li>
           <li><strong>Cancelamento:</strong> sem multa, com aviso de 30 dias. O site sai da hospedagem da Kairos, mas você recebe os arquivos, e o domínio, se houver, continua no seu nome.</li>
         </ul>
+          </div>
+        </details>
       </div>
     </section>
   );

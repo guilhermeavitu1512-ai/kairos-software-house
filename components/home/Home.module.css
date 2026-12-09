@@ -51,3 +51,22 @@
 }
 @media (max-width: 520px) {
 }
+
+/* Quem atende */
+.whoSteps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.whoSteps li { padding: 22px 20px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; }
+.whoSteps span { color: var(--blue-bright); font-size: 13px; font-weight: 600; }
+.whoSteps b { display: block; margin: 10px 0 6px; font-family: var(--display); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.whoSteps p { margin: 0; color: #aeb5c1; font-size: 15px; line-height: 1.5; }
+.whoCta { display: inline-flex; align-items: center; min-height: 50px; margin-top: 24px; padding: 0 22px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; }
+@media (max-width: 860px) { .whoSteps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .whoSteps { grid-template-columns: 1fr; } }
+
+/* Pacote completo e regras, recolhidos */
+.moreDetails { margin-top: 28px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; }
+.moreDetails > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 22px; cursor: pointer; list-style: none; font-weight: 600; }
+.moreDetails > summary::-webkit-details-marker { display: none; }
+.moreDetails > summary span { color: var(--blue-bright); font-size: 22px; transition: transform .3s; }
+.moreDetails[open] > summary span { transform: rotate(45deg); }
+.moreBody { padding: 0 22px 22px; }
+.moreBody .planRules { margin-top: 20px; }
