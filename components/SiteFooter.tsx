@@ -6,10 +6,10 @@ export default function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <Link className="footer-logo" href="/#inicio" aria-label="VYNE — início">
+          <Link className="footer-logo" href="/#inicio" aria-label="KRONO — início">
             <Image
-              src="/media/vyne-logo-final.jpg"
-              alt="VYNE"
+              src="/media/krono-marca.jpg"
+              alt="KRONO"
               width={1365}
               height={960}
               sizes="(max-width: 640px) 128px, 150px"
@@ -23,7 +23,7 @@ export default function SiteFooter() {
             <span>Explorar</span>
             <Link href="/catalogo">Catálogo</Link>
             <Link href="/#recomendados">Recomendados</Link>
-            <Link href="/#sobre">A VYNE</Link>
+            <Link href="/#sobre">A KRONO</Link>
           </div>
           <div>
             <span>Marcas</span>
@@ -35,10 +35,10 @@ export default function SiteFooter() {
       </div>
 
       <div className="footer-signature-row">
-        <Link className="footer-picture-logo" href="/#inicio" aria-label="VYNE — voltar ao início">
+        <Link className="footer-picture-logo" href="/#inicio" aria-label="KRONO — voltar ao início">
           <Image
-            src="/media/vyne-logo-final.jpg"
-            alt="Logo VYNE"
+            src="/media/krono-marca.jpg"
+            alt="Logo KRONO"
             width={1365}
             height={960}
             sizes="(max-width: 640px) 170px, 210px"
@@ -46,7 +46,7 @@ export default function SiteFooter() {
         </Link>
 
         <div className="footer-bottom">
-          <span>© 2026 VYNE. Experiência digital independente.</span>
+          <span>© 2026 KRONO. Experiência digital independente.</span>
           <span>Imagens editoriais: Unsplash.</span>
           <span>
             Modelo 3D “Seiko Watch” por{" "}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProblemFlowTrigger } from "@/components/kairos/problem-flow/ProblemFlow";
-import styles from "../barbearia-tony/page.module.css";
+import styles from "../studio-riscado/page.module.css";
 const description = "Projeto autoral da KAIROS: site e cardápio digital para hamburgueria, com vitrine dos burgers, ingredientes e pedido online.";
 export const metadata: Metadata = { title: "Blend Burger — projeto autoral", description, alternates: { canonical: "/projetos/blend-burger" }, openGraph: { title: "Blend Burger — KAIROS Lab", description, images: [{ url: "/portfolio/blend/home-1440.png", width: 1440, height: 900, alt: "Página inicial da Blend Burger" }] } };
 export default function BlendCase() {

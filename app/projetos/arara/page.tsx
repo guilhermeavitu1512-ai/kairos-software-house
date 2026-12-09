@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProblemFlowTrigger } from "@/components/kairos/problem-flow/ProblemFlow";
-import styles from "../barbearia-tony/page.module.css";
+import styles from "../studio-riscado/page.module.css";
 const description = "Projeto de demonstração: loja de roupas com arara interativa, ateliê de peças personalizadas, guia de tamanhos e pedido pelo WhatsApp.";
 export const metadata: Metadata = { title: "ARARA — projeto de demonstração", description, alternates: { canonical: "/projetos/arara" }, openGraph: { title: "ARARA — KAIROS", description, images: [{ url: "/portfolio/arara/home-1440.webp", width: 1440, height: 900, alt: "Página inicial da loja de roupas ARARA" }] } };
 export default function AraraCase() {

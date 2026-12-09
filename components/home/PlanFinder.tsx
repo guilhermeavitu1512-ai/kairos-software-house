@@ -26,6 +26,7 @@ export default function PlanFinder() {
         <header className={styles.head}>
           <p className={styles.kicker}>Pacotes</p>
           <h2 id="plans-title">O que o seu negócio precisa fazer?</h2>
+          <p><strong>Você vê o site pronto antes de pagar.</strong> Montamos, você testa no seu celular e só então fecha.</p>
         </header>
         <div className={styles.needs} role="group" aria-label="O que você precisa">
           {NEEDS.map((item) => <button key={item.plan} type="button" aria-pressed={need === item.plan} onClick={() => choose(item.plan)}>{item.label}</button>)}

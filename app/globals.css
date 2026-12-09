@@ -104,7 +104,7 @@ body{font-weight:400;letter-spacing:-.012em}.section{padding:clamp(120px,11vw,17
 @media (max-width:420px){.hero-actions{align-items:flex-start;flex-direction:column;gap:8px}.hero-actions .button,.hero-actions .text-link{width:100%;justify-content:space-between}.hero-symbol{width:170px}}
 @media (prefers-reduced-motion:reduce){.hero-symbol .kairos-mark{animation:none}}
 
-/* VYNE case — scoped editorial product story */
+/* KRONO case — scoped editorial product story */
 .vyne-case-page{
   --vyne-green:#9bff00;
   --vyne-ink:#020403;
@@ -271,7 +271,7 @@ body{font-weight:400;letter-spacing:-.012em}.section{padding:clamp(120px,11vw,17
 @media (prefers-reduced-motion:reduce){
   .vyne-case-back,.vyne-case-close i,.vyne-case-live-link span{transition:none}
   .vyne-case-motion video{display:none}
-  .vyne-case-motion{min-height:360px;background:#030604 url('/portfolio/vyne/home-hd.png') center/cover no-repeat}
+  .vyne-case-motion{min-height:360px;background:#030604 url('/portfolio/krono/home-hd.png') center/cover no-repeat}
 }
 
 /* Stage 1 — hero, typography and motion system */

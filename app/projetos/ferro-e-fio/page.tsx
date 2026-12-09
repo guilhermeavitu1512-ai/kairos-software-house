@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProblemFlowTrigger } from "@/components/kairos/problem-flow/ProblemFlow";
-import styles from "../barbearia-tony/page.module.css";
+import styles from "../studio-riscado/page.module.css";
 const description = "Projeto de demonstração: site e agenda online para barbearia: escolha de barbeiro, serviço e horário, sem criar conta e sem esperar resposta no WhatsApp.";
 export const metadata: Metadata = { title: "Ferro & Fio — projeto de demonstração", description, alternates: { canonical: "/projetos/ferro-e-fio" }, openGraph: { title: "Ferro & Fio — KAIROS", description, images: [{ url: "/portfolio/ferro/home-1440.webp", width: 1440, height: 900, alt: "Página inicial da barbearia Ferro & Fio" }] } };
 export default function FerroCase() {

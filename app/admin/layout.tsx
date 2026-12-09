@@ -4,7 +4,7 @@ import AdminProvider from "@/components/admin/AdminProvider";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: "Administração | VYNE",
+  title: "Administração | KRONO",
   robots: { index: false, follow: false, nocache: true },
 };
 

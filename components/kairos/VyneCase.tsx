@@ -29,7 +29,7 @@ export default function VyneCase({ project }: { project: Project }) {
             </div>
             <div className="vyne-case-intro-copy">
               <p>Um catálogo de relógios com busca, filtros, favoritos e detalhes de cada modelo.</p>
-              <a className="vyne-case-open-site" href="https://vyne-relogios.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir site VYNE <span aria-hidden="true">↗</span></a>
+              <a className="vyne-case-open-site" href="https://krono-relogios.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir site KRONO <span aria-hidden="true">↗</span></a>
               <dl>
                 <div><dt>Ano</dt><dd>{project.year}</dd></div>
                 <div><dt>Categoria</dt><dd>{project.category}</dd></div>
@@ -39,8 +39,8 @@ export default function VyneCase({ project }: { project: Project }) {
 
           <Reveal className="vyne-case-hero-media" variant="media">
             <Image
-              src="/portfolio/vyne/home-hd.png"
-              alt="Página inicial do VYNE em desktop"
+              src="/portfolio/krono/home-hd.png"
+              alt="Página inicial do KRONO em desktop"
               width={1440}
               height={900}
               priority
@@ -95,10 +95,10 @@ export default function VyneCase({ project }: { project: Project }) {
           </Reveal>
 
           <Reveal className="vyne-case-motion" variant="media">
-            <video controls muted playsInline preload="none" poster="/portfolio/vyne/hero-desktop.png" aria-label="Animação da assinatura VYNE">
-              <source src="/media/vyne-wordmark-transparent.webm" type="video/webm" />
+            <video controls muted playsInline preload="none" poster="/portfolio/krono/hero-desktop.png" aria-label="Animação da assinatura KRONO">
+              <source src="/media/krono-wordmark-transparent.webm" type="video/webm" />
             </video>
-            <div className="vyne-case-palette" aria-label="Paleta visual VYNE">
+            <div className="vyne-case-palette" aria-label="Paleta visual KRONO">
               <span><i className="vyne-swatch vyne-swatch--black" />#020403</span>
               <span><i className="vyne-swatch vyne-swatch--green" />#9BFF00</span>
               <span><i className="vyne-swatch vyne-swatch--white" />#F2F4EF</span>
@@ -117,8 +117,8 @@ export default function VyneCase({ project }: { project: Project }) {
 
           <Reveal className="vyne-case-screen vyne-case-screen--wide" variant="media">
             <Image
-              src="/portfolio/vyne/catalogo-hd.png"
-              alt="Catálogo VYNE com busca e filtros por marca e mecanismo"
+              src="/portfolio/krono/catalogo-hd.png"
+              alt="Catálogo KRONO com busca e filtros por marca e mecanismo"
               width={1440}
               height={900}
               sizes="(max-width: 760px) 100vw, 1440px"
@@ -128,8 +128,8 @@ export default function VyneCase({ project }: { project: Project }) {
 
           <Reveal className="vyne-case-screen vyne-case-screen--recommended" variant="media">
             <Image
-              src="/portfolio/vyne/recomendados-hd.png"
-              alt="Seleção de relógios recomendados pelo VYNE"
+              src="/portfolio/krono/recomendados-hd.png"
+              alt="Seleção de relógios recomendados pelo KRONO"
               width={1440}
               height={900}
               sizes="(max-width: 760px) 100vw, 1440px"
@@ -139,7 +139,7 @@ export default function VyneCase({ project }: { project: Project }) {
 
           <div className="vyne-case-product-pair">
             <Reveal className="vyne-case-product-shot" variant="media">
-              <Image src="/media/products/seiko-5-sports.jpg" alt="Relógio Seiko 5 Sports apresentado no VYNE" width={1280} height={1274} sizes="(max-width: 760px) 100vw, 50vw" />
+              <Image src="/media/products/seiko-5-sports.jpg" alt="Relógio Seiko 5 Sports apresentado no KRONO" width={1280} height={1274} sizes="(max-width: 760px) 100vw, 50vw" />
             </Reveal>
             <Reveal className="vyne-case-product-note">
               <span>Apresentação de produto</span>
@@ -153,8 +153,8 @@ export default function VyneCase({ project }: { project: Project }) {
 
           <Reveal className="vyne-case-screen vyne-case-screen--detail" variant="media">
             <Image
-              src="/portfolio/vyne/product-detail-desktop.png"
-              alt="Detalhe do produto Seiko 5 Sports no VYNE"
+              src="/portfolio/krono/product-detail-desktop.png"
+              alt="Detalhe do produto Seiko 5 Sports no KRONO"
               width={1425}
               height={990}
               sizes="(max-width: 760px) 100vw, 1440px"
@@ -188,10 +188,10 @@ export default function VyneCase({ project }: { project: Project }) {
           </Reveal>
           <div className="vyne-case-responsive-stage">
             <Reveal className="vyne-case-device vyne-case-device--desktop" variant="media">
-              <Image src="/portfolio/vyne/home-hd.png" alt="Experiência VYNE em desktop" width={1440} height={900} sizes="(max-width: 760px) 100vw, 70vw" />
+              <Image src="/portfolio/krono/home-hd.png" alt="Experiência KRONO em desktop" width={1440} height={900} sizes="(max-width: 760px) 100vw, 70vw" />
             </Reveal>
             <Reveal className="vyne-case-device vyne-case-device--mobile" variant="media">
-              <Image src="/portfolio/vyne/home-390.png" alt="Experiência VYNE em mobile" width={780} height={1688} sizes="(max-width: 760px) 44vw, 260px" />
+              <Image src="/portfolio/krono/home-390.png" alt="Experiência KRONO em mobile" width={780} height={1688} sizes="(max-width: 760px) 44vw, 260px" />
             </Reveal>
           </div>
         </div>
@@ -203,7 +203,7 @@ export default function VyneCase({ project }: { project: Project }) {
             <span>Entrega</span>
             <h2>Catálogo, filtros e favoritos em um só site.</h2>
             <p>O produto final combina narrativa de marca, curadoria, catálogo, filtros, favoritos e detalhe de produto em um fluxo responsivo.</p>
-            <a className="vyne-case-live-link" href="https://vyne-relogios.vercel.app" target="_blank" rel="noreferrer">Visitar o site <span>↗</span></a>
+            <a className="vyne-case-live-link" href="https://krono-relogios.vercel.app" target="_blank" rel="noreferrer">Visitar o site <span>↗</span></a>
           </Reveal>
           <Reveal className="vyne-case-build">
             <div><span>Implementação</span><p>Arquitetura em App Router, componentes reutilizáveis, dados tipados e catálogo integrado ao Supabase.</p></div>

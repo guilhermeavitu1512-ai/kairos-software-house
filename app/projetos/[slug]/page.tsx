@@ -15,15 +15,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) return {};
-  const eyebrow = project.slug === "vyne" ? "Catálogo de relógios" : project.eyebrow;
-  const description = project.slug === "vyne" ? "Catálogo de relógios com busca, filtros, favoritos e detalhes de cada modelo." : project.description;
+  const eyebrow = project.slug === "krono" ? "Catálogo de relógios" : project.eyebrow;
+  const description = project.slug === "krono" ? "Catálogo de relógios com busca, filtros, favoritos e detalhes de cada modelo." : project.description;
   const title = `${project.name} — ${eyebrow}`;
   return {
     title,
     description,
     alternates: { canonical: `/projetos/${project.slug}` },
-    openGraph: { title, description, type: "article", images: project.slug === "vyne" ? [{ url: "/portfolio/vyne/home-hd.png", width: 1440, height: 900, alt: "Experiência digital VYNE" }] : [] },
-    twitter: { card: "summary_large_image", title, description, images: project.slug === "vyne" ? ["/portfolio/vyne/home-hd.png"] : [] },
+    openGraph: { title, description, type: "article", images: project.slug === "krono" ? [{ url: "/portfolio/krono/home-hd.png", width: 1440, height: 900, alt: "Experiência digital KRONO" }] : [] },
+    twitter: { card: "summary_large_image", title, description, images: project.slug === "krono" ? ["/portfolio/krono/home-hd.png"] : [] },
   };
 }
 
@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  if (project.slug === "vyne") return <VyneCase project={project} />;
+  if (project.slug === "krono") return <VyneCase project={project} />;
 
   return (
     <main id="conteudo" className="inner-page case-page">

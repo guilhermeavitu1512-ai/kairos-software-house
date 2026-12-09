@@ -17,9 +17,9 @@ const FILM_WAIT_MS = 3000;
 // Built one after the other; Ferro & Fio comes last because the hero opens on it.
 const SITES = [
   { id: "arara" },
-  { id: "tony" },
+  { id: "riscado" },
   { id: "blend" },
-  { id: "vyne" },
+  { id: "krono" },
   { id: "ferro" },
 ];
 

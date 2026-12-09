@@ -163,7 +163,7 @@ export default function ProductQuickView({ product, onClose }: ProductQuickViewP
             <div className="product-dialog-notice" role="status" aria-live="polite">
               <strong>Solicitação de compra</strong>
               <p>
-                O canal comercial da VYNE ainda não está configurado. Assim que estoque,
+                O canal comercial da KRONO ainda não está configurado. Assim que estoque,
                 garantia e atendimento forem definidos, a continuação da compra ficará
                 disponível aqui com segurança.
               </p>

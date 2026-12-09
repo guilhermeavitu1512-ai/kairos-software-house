@@ -295,7 +295,7 @@ export default function ModelViewer({
     if (!canvas) return;
 
     const link = document.createElement("a");
-    link.download = "vyne-relogio-3d.png";
+    link.download = "krono-relogio-3d.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
   }, []);

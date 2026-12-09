@@ -123,13 +123,13 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     <AdminContext.Provider value={contextValue}>
       <div className="admin-app">
         <header className="admin-mobile-header">
-          <Link href="/admin" className="admin-wordmark" aria-label="VYNE Admin">VYNE<span>ADMIN</span></Link>
+          <Link href="/admin" className="admin-wordmark" aria-label="KRONO Admin">KRONO<span>ADMIN</span></Link>
           <button type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen}>
             {menuOpen ? "Fechar" : "Menu"}
           </button>
         </header>
         <aside className={`admin-sidebar${menuOpen ? " is-open" : ""}`}>
-          <Link href="/admin" className="admin-wordmark" onClick={() => setMenuOpen(false)}>VYNE<span>ADMIN</span></Link>
+          <Link href="/admin" className="admin-wordmark" onClick={() => setMenuOpen(false)}>KRONO<span>ADMIN</span></Link>
           <nav aria-label="Navegação administrativa">
             {navigation.map((item) => {
               const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
@@ -179,7 +179,7 @@ function AdminLogin({ onAuthenticated }: { onAuthenticated: (session: { username
   return (
     <main className="admin-login">
       <section aria-labelledby="admin-login-title">
-        <div className="admin-login-mark">VYNE</div>
+        <div className="admin-login-mark">KRONO</div>
         <span>Painel administrativo</span>
         <h1 id="admin-login-title">ACESSO RESTRITO.</h1>
         <p>Gerencie catálogo, estoque e vendas em uma área protegida.</p>

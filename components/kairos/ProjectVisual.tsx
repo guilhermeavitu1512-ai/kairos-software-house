@@ -25,9 +25,9 @@ export default function ProjectVisual({ project, large = false }: { project: Pro
     <m.div ref={visualRef} className="project-visual-motion" style={{ y: reduceMotion ? 0 : parallaxY }}>
       <div className={`project-visual project-visual--${project.visual}${large ? " project-visual--large" : ""}`} style={{ "--project-accent": project.accent } as React.CSSProperties} onPointerMove={move} onPointerLeave={reset}>
         <div className="mock-browser">
-          <div className="mock-bar"><span /><span /><span /><i>vyne</i></div>
+          <div className="mock-bar"><span /><span /><span /><i>krono</i></div>
           <div className="commerce-ui">
-            <div className="commerce-nav"><b>VYNE</b><span>SELEÇÃO &nbsp; COLEÇÃO &nbsp; SOBRE</span></div>
+            <div className="commerce-nav"><b>KRONO</b><span>SELEÇÃO &nbsp; COLEÇÃO &nbsp; SOBRE</span></div>
             <div className="watch-dial"><i /><b>12</b><span>6</span></div>
             <div className="commerce-copy"><strong>Tempo com<br />presença.</strong><span>Explorar coleção →</span></div>
           </div>

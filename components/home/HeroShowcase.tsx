@@ -10,9 +10,9 @@ import styles from "./HeroShowcase.module.css";
 // Ferro & Fio comes first: it is the site the intro phone lands on.
 const PROJECTS = [
   { app: "Ferro & Fio", short: "Ferro & Fio", image: "/portfolio/hero/ferro.webp" },
-  { app: "VYNE", short: "VYNE", image: "/portfolio/hero/vyne.webp" },
+  { app: "KRONO", short: "KRONO", image: "/portfolio/hero/krono.webp" },
   { app: "Blend Burger", short: "Blend", image: "/portfolio/hero/blend.webp" },
-  { app: "Tony Barber", short: "Tony", image: "/portfolio/hero/tony.webp" },
+  { app: "Studio Riscado", short: "Riscado", image: "/portfolio/hero/riscado.webp" },
   { app: "ARARA", short: "ARARA", image: "/portfolio/hero/arara.webp" },
 ];
 

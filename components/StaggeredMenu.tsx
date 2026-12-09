@@ -354,10 +354,10 @@ export default function StaggeredMenu({
 
       <header className="staggered-menu-header">
         <div className="staggered-menu-header-inner">
-          <Link className="sm-logo" href="/#inicio" aria-label="VYNE — início">
+          <Link className="sm-logo" href="/#inicio" aria-label="KRONO — início">
             <Image
-              src="/media/vyne-logo-final.jpg"
-              alt="VYNE"
+              src="/media/krono-marca.jpg"
+              alt="KRONO"
               width={1365}
               height={960}
               priority
@@ -412,7 +412,7 @@ export default function StaggeredMenu({
         inert={!open}
       >
         <div className="sm-panel-inner">
-          <span className="sm-panel-kicker">Navegue pela VYNE</span>
+          <span className="sm-panel-kicker">Navegue pela KRONO</span>
 
           <ul
             className="sm-panel-list"

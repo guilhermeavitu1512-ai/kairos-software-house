@@ -22,9 +22,9 @@ type RecommendedMarqueeProps = {
 const recommendationLabels = [
   "RECOMENDADO",
   "MAIS PROCURADO",
-  "ESCOLHA DA VYNE",
+  "ESCOLHA DA KRONO",
   "RECOMENDADO",
-  "DESTAQUE VYNE",
+  "DESTAQUE KRONO",
 ];
 
 export default function RecommendedMarquee({

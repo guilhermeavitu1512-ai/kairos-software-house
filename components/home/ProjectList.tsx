@@ -9,8 +9,8 @@ import styles from "./ProjectList.module.css";
 const OUTCOMES: Record<string, string> = {
   ferro: "Agenda aberta a qualquer hora, sem esperar resposta no WhatsApp.",
   blend: "Pedidos direto no site, sem comissão de aplicativo.",
-  tony: "O cliente marca sozinho, sem troca de mensagens.",
-  vyne: "Uma vitrine completa para vender produtos on-line.",
+  riscado: "O cliente marca sozinho, sem troca de mensagens.",
+  krono: "Uma vitrine completa para vender produtos on-line.",
   arara: "Uma loja de roupas para mexer nas peças e criar a sua.",
 };
 

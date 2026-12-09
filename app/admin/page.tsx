@@ -62,7 +62,7 @@ export default function AdminDashboard() {
   return (
     <div className="admin-page">
       <header className="admin-page-header">
-        <div><span>Operação VYNE</span><h1>VISÃO GERAL</h1><p>Estoque, vendas e desempenho com dados reais.</p></div>
+        <div><span>Operação KRONO</span><h1>VISÃO GERAL</h1><p>Estoque, vendas e desempenho com dados reais.</p></div>
         <div className="admin-periods" role="group" aria-label="Período dos indicadores">
           {periods.map(([value, label]) => <button key={value} type="button" aria-pressed={period === value} onClick={() => setPeriod(value)}>{label}</button>)}
         </div>
