@@ -14,13 +14,13 @@ const PHONE_FILM = "/intro/film-phone.mp4";
 const PHONE_QUERY = "(max-width: 760px), (pointer: coarse)";
 const FILM_WAIT_MS = 3000;
 
-// Built one after the other; Cássio comes last because the hero opens on it.
+// Built one after the other; Ferro & Fio comes last because the hero opens on it.
 const SITES = [
   { id: "arara" },
   { id: "tony" },
   { id: "blend" },
   { id: "vyne" },
-  { id: "cassio" },
+  { id: "ferro" },
 ];
 
 // Runs before hydration so skipped intros never show a black frame.

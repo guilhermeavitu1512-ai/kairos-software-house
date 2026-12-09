@@ -7,9 +7,9 @@ import { ProblemFlowTrigger } from "@/components/kairos/problem-flow/ProblemFlow
 import { MOTION_EASE } from "@/components/kairos/motion";
 import styles from "./HeroShowcase.module.css";
 
-// Cássio comes first: it is the site the intro phone lands on.
+// Ferro & Fio comes first: it is the site the intro phone lands on.
 const PROJECTS = [
-  { app: "Cássio Franklin", short: "Cássio", image: "/portfolio/hero/cassio.webp" },
+  { app: "Ferro & Fio", short: "Ferro & Fio", image: "/portfolio/hero/ferro.webp" },
   { app: "VYNE", short: "VYNE", image: "/portfolio/hero/vyne.webp" },
   { app: "Blend Burger", short: "Blend", image: "/portfolio/hero/blend.webp" },
   { app: "Tony Barber", short: "Tony", image: "/portfolio/hero/tony.webp" },

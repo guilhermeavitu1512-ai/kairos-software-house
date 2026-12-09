@@ -7,7 +7,7 @@ import SiteExplorer, { type ExplorableProject } from "./SiteExplorer";
 import styles from "./ProjectList.module.css";
 
 const OUTCOMES: Record<string, string> = {
-  cassio: "Agenda aberta a qualquer hora, sem esperar resposta no WhatsApp.",
+  ferro: "Agenda aberta a qualquer hora, sem esperar resposta no WhatsApp.",
   blend: "Pedidos direto no site, sem comissão de aplicativo.",
   tony: "O cliente marca sozinho, sem troca de mensagens.",
   vyne: "Uma vitrine completa para vender produtos on-line.",

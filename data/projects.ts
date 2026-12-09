@@ -37,9 +37,9 @@ export type ProjectRecord = ProjectBase | Project;
 
 export const projectRecords: ProjectRecord[] = [
   {
-    id: "cassio", slug: "cassio-franklin", name: "Cássio Franklin", category: "Site e agenda online",
-    description: "Site e agendamento para barbearia, com escolha de barbeiro, serviço e horário, sem criar conta. Projeto de demonstração da KAIROS.",
-    image: "/portfolio/cassio/home-1440.webp", url: "/projetos/cassio-franklin", liveUrl: "https://cassiofranklin.vercel.app/",
+    id: "ferro", slug: "ferro-e-fio", name: "Ferro & Fio", category: "Site e agenda online",
+    description: "Site e agendamento para barbearia, com escolha de barbeiro, serviço e horário, sem criar conta. Barbearia fictícia, projeto de demonstração da KAIROS.",
+    image: "/portfolio/ferro/home-1440.webp", url: "/projetos/ferro-e-fio", liveUrl: "https://ferroefio.vercel.app/",
     highlights: ["Agendamento em etapas: barbeiro, corte, horário e dados", "Só aparecem horários livres", "Galeria, preços, localização e instalação no celular"],
     featured: false, portfolio: true, order: -1,
   },
