@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+import PlanFinder from "@/components/home/PlanFinder";
 import IntroHero from "@/components/home/IntroHero";
 import ProjectList from "@/components/home/ProjectList";
 import Solutions from "@/components/home/Solutions";
@@ -18,6 +19,7 @@ export default function Home() {
       <IntroHero />
       <Solutions />
       <ProjectList />
+      <PlanFinder />
       <ActionBand title="Vamos encontrar a solução para o seu projeto" cta="Contar meu problema" source="band_projects" />
       <Faq />
       <FinalCall />

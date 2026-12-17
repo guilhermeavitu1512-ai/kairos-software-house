@@ -45,6 +45,10 @@ export function Pricing<Plan extends PricingPlan>({ plans, highlightId, badge, r
           return (
             <m.article
               key={plan.id}
+              id={`plano-${plan.id}`}
+              tabIndex={-1}
+              aria-label={plan.name}
+              style={{ scrollMarginTop: "7rem" }}
               className={styles.card}
               data-highlight={highlighted}
               initial={false}

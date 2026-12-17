@@ -30,7 +30,18 @@ export default function ProblemFlowProvider({ children }: { children: ReactNode 
   const [editing, setEditing] = useState(false);
   const [error, setError] = useState("");
 
-  function open(subject?: string) { setAnswers(current => ({ ...current, interest: subject || "" })); trackConversion("form_start"); origin.current = document.activeElement as HTMLElement | null; setOpened(true); }
+  function open(subject = "") {
+    if (subject !== answers.interest) {
+      setStep(0);
+      setEditing(false);
+      setReviewing(false);
+      setError("");
+    }
+    setAnswers(current => ({ ...current, interest: subject }));
+    trackConversion("form_start");
+    origin.current = document.activeElement as HTMLElement | null;
+    setOpened(true);
+  }
   function close() { setOpened(false); }
   useEffect(() => {
     const openHash = () => { if (location.hash === "#briefing") setOpened(true); };
@@ -81,7 +92,7 @@ export default function ProblemFlowProvider({ children }: { children: ReactNode 
       <div className={styles.content}>
         <p className={styles.hint}>Prepare um resumo em três etapas ou <a href={buildWhatsAppUrl()} data-conversion="whatsapp_open" data-source="form_direct" target="_blank" rel="noopener noreferrer">converse direto no WhatsApp</a>.</p>
         <p className={styles.progress}>{reviewing ? "Revisão" : `Pergunta ${step + 1} de 3`}</p>
-        <h2 id="problem-flow-title" ref={heading} tabIndex={-1}>{reviewing ? "Confira seu resumo" : QUESTIONS[step]}</h2>
+        <h2 id="problem-flow-title" ref={heading} tabIndex={-1}>{reviewing ? "Confira seu resumo" : step === 0 && answers.interest ? "Como você quer usar essa solução?" : QUESTIONS[step]}</h2>
         {answers.interest && <p className={styles.hint}>Interesse: {answers.interest}</p>}
         <div key={reviewing ? "review" : step} className={styles.step}>
           {reviewing ? <><ProblemReview answers={answers} edit={edit} /><button className={styles.textButton} type="button" onClick={back}>← Voltar</button></> : <form onSubmit={continueFlow} noValidate>

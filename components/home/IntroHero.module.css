@@ -1,16 +1,13 @@
-/* Opening film: a system boots and builds a site. Each scene is driven by data-scene on .intro. */
-.intro { --mx: 0; --my: 0; position: fixed; z-index: 2000; inset: 0; overflow: hidden; background: #03050a; color: var(--paper); transition: background-color 700ms ease-out; animation: failsafe 0s linear 25s forwards; }
+.intro { --mx: 0; --my: 0; position: fixed; z-index: 2000; inset: 0; overflow: hidden; background: #03050a; color: var(--paper); transition: background-color 700ms ease-out; animation: failsafe 0s linear 6s forwards; }
 :global(html[data-intro-skip]) .intro { display: none; }
 @keyframes failsafe { to { visibility: hidden; } }
 :global(html[data-intro-hold]) :is(header, footer, section, aside) { visibility: hidden; }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 900ms ease-out; }
-.intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) canvas { opacity: .3; transition: opacity 1800ms ease-in-out 700ms; }
-.intro[data-scene="phone"] canvas { animation: halo 2800ms ease-in-out both; }
-@keyframes halo { 0% { opacity: .3; } 22%, 60% { opacity: 1; } 100% { opacity: 0; } }
+.intro:is([data-scene="logo"]) canvas { opacity: .3; transition: opacity 650ms ease-in-out; }
 
 /* A slow camera push on the name; it eases back so the particles land true on the phone. */
 .stage { position: absolute; inset: 0; transition: transform 1400ms var(--ease); }
-.intro:is([data-scene="word"], [data-scene="logo"], [data-scene="first"], [data-scene="second"]) .stage { transform: scale(1.07); transition: transform 8000ms cubic-bezier(.2,.5,.4,1); }
+.intro:is([data-scene="word"], [data-scene="logo"]) .stage { transform: scale(1.07); transition: transform 8000ms cubic-bezier(.2,.5,.4,1); }
 
 .aurora { position: absolute; inset: -20%; opacity: 0; translate: calc(var(--mx) * -60px) calc(var(--my) * -60px); transition: translate 900ms ease-out; animation: fadeIn 3200ms ease-in-out 300ms forwards; }
 @keyframes fadeIn { to { opacity: 1; } }
@@ -21,9 +18,8 @@
 @keyframes drift { to { transform: translate(9vmax, -6vmax) scale(1.2); } }
 /* The particles fuse into a solid, lit name while the rays open behind it. */
 .name { position: absolute; top: 42%; left: 0; width: 100%; margin: 0; background: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%), linear-gradient(180deg, #fff 26%, #d6e3ff 58%, #8fb3ff 92%); background-size: 260% 100%, 100% 100%; background-position: 110% 0, 0 0; background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--display); font-size: min(23vw, 270px); font-weight: 700; line-height: 1; text-align: center; opacity: 0; filter: blur(16px) drop-shadow(0 0 34px rgba(110,155,255,.75)); transform: translateY(-50%) scale(.985); transition: opacity 1000ms ease-in-out, filter 1000ms ease-out, transform 900ms ease-in; }
-.intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) .name { opacity: 1; filter: blur(0) drop-shadow(0 0 26px rgba(96,146,255,.8)); transform: translateY(-50%); transition: opacity 1400ms ease-in-out, filter 1600ms ease-out, transform 1800ms var(--ease); animation: nameLight 4200ms ease-in-out 500ms infinite; }
+.intro:is([data-scene="logo"]) .name { opacity: 1; filter: blur(0) drop-shadow(0 0 26px rgba(96,146,255,.8)); transform: translateY(-50%); transition: opacity 600ms ease-in-out, filter 700ms ease-out, transform 750ms var(--ease); animation: nameLight 4200ms ease-in-out 500ms infinite; }
 @keyframes nameLight { to { background-position: -60% 0, 0 0; } }
-.intro[data-scene="phone"] .name { filter: blur(22px); transform: translateY(-50%) scale(1.06); }
 /* Light shafts: two uneven layers turning against each other, never the same pattern twice. */
 .rays { position: absolute; top: 42%; left: 50%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; mix-blend-mode: screen; -webkit-mask-image: radial-gradient(closest-side, #000 4%, rgba(0,0,0,.55) 26%, transparent 66%); mask-image: radial-gradient(closest-side, #000 4%, rgba(0,0,0,.55) 26%, transparent 66%); opacity: 0; transform: scale(.5); transition: opacity 1800ms ease-in-out, transform 3200ms var(--ease), top 1600ms var(--ease); }
 .rays i { position: absolute; inset: 0; border-radius: 50%; will-change: transform; }
@@ -32,31 +28,14 @@
 @keyframes raysTurn { to { transform: rotate(360deg); } }
 @keyframes raysTurnBack { to { transform: rotate(-360deg); } }
 @keyframes raysBreathe { from { opacity: .55; } to { opacity: 1; } }
-.intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) .rays { opacity: 1; transform: none; }
-.intro[data-scene="phone"] .rays { top: 50%; opacity: .5; transform: scale(.72); }
+.intro:is([data-scene="logo"]) .rays { opacity: 1; transform: none; }
 
 /* The lens streak across the name, lit when the letters ignite. */
 .flare { position: absolute; top: 42%; left: 50%; width: 130vw; height: 240px; margin: -120px 0 0 -65vw; background: radial-gradient(50% 2.4% at 50% 50%, rgba(235,243,255,.95), rgba(120,165,255,.4) 55%, transparent), radial-gradient(38% 50% at 50% 50%, rgba(62,112,255,.42), transparent); opacity: 0; transform: scaleX(.3); pointer-events: none; transition: opacity 1200ms ease-out, transform 1600ms ease-out; }
-.intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) .flare { opacity: .75; transform: none; animation: flareIgnite 1900ms ease-out both; }
+.intro:is([data-scene="logo"]) .flare { opacity: .75; transform: none; animation: flareIgnite 1900ms ease-out both; }
 @keyframes flareIgnite { 0% { opacity: 0; transform: scaleX(.2); } 24% { opacity: 1; transform: scaleX(1.12); } 100% { opacity: .75; transform: none; } }
 
-/* The flash that hands the phone over to the page. */
-.bloom { position: absolute; top: 50%; left: 50%; width: 120vmax; height: 120vmax; margin: -60vmax 0 0 -60vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(190,212,255,.75), rgba(47,107,255,.32) 34%, transparent 70%); opacity: 0; pointer-events: none; }
-.intro[data-scene="land"] .bloom { animation: bloom 1300ms ease-out both; }
-@keyframes bloom { 0% { opacity: 0; transform: scale(.25); } 22% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
-
 .vignette { position: absolute; inset: 0; background: radial-gradient(72% 72% at 50% 46%, transparent 42%, rgba(0,0,0,.82)); pointer-events: none; }
-
-/* Orbits sit around the name, then travel to circle the phone. */
-.orbits { position: absolute; top: 42%; left: 50%; width: 0; height: 0; opacity: 0; translate: calc(var(--mx) * 34px) calc(var(--my) * 34px); transition: top 1600ms var(--ease), opacity 1400ms ease-out, translate 700ms ease-out; pointer-events: none; perspective: 900px; }
-.intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) .orbits { opacity: .9; }
-.intro[data-scene="phone"] .orbits { top: 50%; opacity: 1; }
-.orbits i { position: absolute; top: calc(var(--r) / -2); left: calc(var(--r) / -2); width: var(--r); height: var(--r); border: 1px solid rgba(110,155,255,.24); border-radius: 50%; transform: rotateX(72deg) rotateY(var(--tilt)) rotateZ(0); animation: spin var(--spin) linear infinite; }
-.orbits i::after { content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px rgba(110,155,255,.9); }
-.orbits i:nth-child(1) { --r: min(84vw, 760px); --tilt: 0deg; --spin: 14s; }
-.orbits i:nth-child(2) { --r: min(112vw, 1020px); --tilt: 14deg; --spin: 22s; border-style: dashed; }
-.orbits i:nth-child(3) { --r: min(66vw, 560px); --tilt: -16deg; --spin: 10s; }
-@keyframes spin { to { transform: rotateX(72deg) rotateY(var(--tilt)) rotateZ(360deg); } }
 
 /* The soft shockwave when the logo arrives. */
 .shock { position: absolute; top: 42%; left: 50%; width: 0; height: 0; pointer-events: none; }
@@ -68,107 +47,7 @@
 .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(110,155,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(110,155,255,.07) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(60% 60% at 50% 50%, #000, transparent); mask-image: radial-gradient(60% 60% at 50% 50%, #000, transparent); animation: gridIn 2000ms ease-out both; transition: opacity 500ms; }
 @keyframes gridIn { from { opacity: 0; transform: scale(1.1); } }
 
-.boot { position: absolute; bottom: 10%; left: 50%; display: grid; gap: 12px; width: min(340px, 82vw); color: #aeb9cc; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transform: translateX(-50%); transition: opacity 900ms ease-out; }
-.boot p { display: flex; justify-content: space-between; gap: 14px; margin: 0; }
-.boot > i { display: block; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,.1); }
-.boot u { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), #cfe0ff); box-shadow: 0 0 14px var(--blue-bright); transform-origin: left; transition: transform 120ms linear; }
-.boot b { min-width: 42px; color: var(--blue-bright); font-weight: 600; text-align: right; }
-.intro:not([data-scene="boot"]) .boot { opacity: 0; }
-
-.line { position: absolute; top: 64%; right: 0; left: 0; margin: 0; padding: 0 16px; color: #fff; font-family: var(--display); font-size: clamp(24px, 3.4vw, 46px); font-weight: 600; letter-spacing: -.025em; text-align: center; text-shadow: 0 0 34px rgba(110,155,255,.55); opacity: 0; transition: opacity 700ms ease-in-out; }
-.line span { display: inline-block; white-space: pre; opacity: 0; filter: blur(10px); transform: translateY(16px); transition: opacity 500ms ease-out, filter 500ms ease-out, transform 500ms ease-out; }
-.line[data-line="third"] { top: auto; bottom: 7%; color: var(--blue-bright); }
-.intro[data-scene="first"] .line[data-line="first"],
-.intro[data-scene="second"] .line[data-line="second"],
-.intro[data-scene="phone"] .line[data-line="third"] { opacity: 1; }
-.intro[data-scene="first"] .line[data-line="first"] span,
-.intro[data-scene="second"] .line[data-line="second"] span,
-.intro[data-scene="phone"] .line[data-line="third"] span { opacity: 1; filter: blur(0); transform: none; transition: opacity 800ms ease-out calc(var(--w) * 110ms), filter 800ms ease-out calc(var(--w) * 110ms), transform 1000ms var(--ease) calc(var(--w) * 110ms); }
-.touch { position: absolute; top: 24px; left: 50%; margin: 0; color: #8a95a8; font-size: 13px; transform: translateX(-50%); opacity: 0; transition: opacity 400ms; }
-.intro:is([data-scene="word"], [data-scene="logo"], [data-scene="first"], [data-scene="second"]) .touch { opacity: 1; }
-
-/* The company logo rises above the name once the particles have settled. */
-.logo { position: absolute; z-index: 2; top: 42%; left: 50%; width: clamp(96px, 13vh, 132px); height: auto; margin-top: calc(min(21vw, 240px) * -.5 - clamp(120px, 17vh, 170px)); filter: blur(14px) drop-shadow(0 0 34px rgba(110,155,255,.5)); opacity: 0; transform: translateX(-50%) translateY(26px) scale(.8); transition: opacity 1300ms ease-out, filter 1300ms ease-out, transform 1500ms var(--ease); }
-.intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) .logo { filter: blur(0) drop-shadow(0 0 34px rgba(110,155,255,.5)); opacity: 1; transform: translateX(-50%); }
-
-.phone { position: absolute; top: 50%; left: 50%; width: min(270px, 56vw, 36vh); aspect-ratio: 9 / 19; margin-top: calc(min(270px, 56vw, 36vh) * -1.1); margin-left: calc(min(270px, 56vw, 36vh) / -2); opacity: 0; perspective: 1400px; transition: opacity 1300ms ease-in-out 700ms; will-change: transform; }
-.body { height: 100%; padding: 7px; border: 1px solid #333945; border-radius: 38px; background: #0a0c11; transform: rotateY(-26deg) rotateX(6deg) translateY(46px) scale(.9); transition: transform 1400ms var(--ease), box-shadow 1200ms ease-out; }
-.intro:is([data-scene="phone"], [data-scene="land"]) .phone { opacity: 1; }
-.intro[data-scene="phone"] .body { box-shadow: 0 0 110px rgba(92,132,255,.42); transform: rotateY(9deg) rotateX(1deg); transition: transform 5600ms cubic-bezier(.2,.6,.3,1), box-shadow 1800ms ease-out; }
-.intro[data-scene="land"] .body { box-shadow: 0 30px 70px rgba(0,0,0,.65); transform: none; transition: transform 1500ms cubic-bezier(.6,0,.15,1), box-shadow 1600ms ease-out; }
-.intro[data-scene="land"] .phone { transform: translate(var(--fly-x), var(--fly-y)) scale(var(--fly-scale)); transition: transform 1600ms cubic-bezier(.6,0,.15,1); }
-.screen { position: relative; height: 100%; overflow: hidden; border-radius: 31px; background: #000; }
-.site { object-fit: cover; object-position: top; opacity: 0; -webkit-mask-image: linear-gradient(#000 60%, transparent 68%); mask-image: linear-gradient(#000 60%, transparent 68%); -webkit-mask-size: 100% 300%; mask-size: 100% 300%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 100%; mask-position: 0 100%; }
-.intro:is([data-scene="phone"], [data-scene="land"]) .site { animation: build 1000ms cubic-bezier(.4,0,.2,1) calc(var(--i) * 1000ms + 500ms) both; }
-@keyframes build { from { opacity: 1; } to { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; } }
-.glass { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.14) 50%, transparent 60%); background-size: 300% 100%; background-position: 110% 0; pointer-events: none; }
-.intro[data-scene="phone"] .glass { animation: glass 2600ms ease-in-out 900ms 2; }
-@keyframes glass { to { background-position: -10% 0; } }
-
-.scan { position: absolute; right: 0; left: 0; top: 0; height: 2px; background: var(--blue); box-shadow: 0 0 22px 5px rgba(47,107,255,.7); opacity: 0; }
-.intro:is([data-scene="phone"], [data-scene="land"]) .scan { animation: scan 1000ms cubic-bezier(.4,0,.2,1) 500ms 5 both; }
-@keyframes scan { 0% { top: 0; opacity: 1; } 95% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-
 .skip { position: absolute; z-index: 5; right: 20px; bottom: 20px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(255,255,255,.06); color: #d6dae2; font-size: 14px; transition: background-color 180ms, opacity 300ms; }
 .skip:hover { background: rgba(255,255,255,.14); }
 
-.intro[data-scene="land"] { background: transparent; pointer-events: none; transition: background-color 1200ms ease-out; }
-.intro[data-scene="land"] :is(canvas, .grid, .skip, .aurora, .orbits, .vignette, .line, .rays) { opacity: 0; transition: opacity 900ms ease-out; }
-.intro[data-scene="land"] .aurora { animation: none; }
 @media (prefers-reduced-motion: reduce) { .rays i, .name { animation: none; } }
-
-@media (max-width: 760px) {
-  .grid { background-size: 40px 40px; }
-  .line { top: 58%; font-size: 24px; }
-  .line[data-line="third"] { bottom: 13%; }
-  .boot { bottom: 16%; font-size: 11px; }
-  .skip { right: 12px; bottom: 12px; }
-}
-
-.film { display: none; }
-
-/* Letters only exist on phones; there the name is built by the compositor instead of a canvas. */
-.letters { display: none; }
-
-/* Phones run the film on transform and opacity alone, which the GPU animates even while the processor is busy. */
-@media (max-width: 760px), (pointer: coarse) {
-  .intro canvas, .touch { display: none; }
-  .film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
-  .intro[data-film] .film { opacity: 1; }
-  .intro[data-film] :is(.stage, .shock) { visibility: hidden; }
-  .intro[data-film][data-scene="phone"] .film { opacity: 0; transition: opacity 1200ms ease-in-out 1500ms; }
-  .intro[data-film][data-scene="land"] .film { opacity: 0; }
-  .stage, .intro:is([data-scene="word"], [data-scene="logo"], [data-scene="first"], [data-scene="second"]) .stage { transform: none; }
-  .aurora { translate: none; animation: none; opacity: 1; }
-  .aurora i { width: 90vmax; height: 90vmax; animation: none; }
-  .aurora i:nth-child(n + 2) { display: none; }
-  .grid { animation: none; }
-  .rays { width: 70vmax; height: 70vmax; margin: -35vmax 0 0 -35vmax; mix-blend-mode: normal; transition: opacity 1400ms ease-in-out; transform: none; }
-  .rays i:nth-child(1) { animation: none; }
-  .rays i:nth-child(2) { display: none; }
-  .intro[data-scene="phone"] .rays { top: 42%; opacity: 0; transform: none; }
-  .name { display: none; }
-  .letters { position: absolute; top: 42%; left: 0; display: flex; justify-content: center; width: 100%; margin: 0; color: #fff; font-family: var(--display); font-size: min(23vw, 270px); font-weight: 700; line-height: 1; transform: translateY(-50%); transition: opacity 700ms ease-in-out; }
-  .letters span { background: linear-gradient(180deg, #fff 26%, #d6e3ff 58%, #8fb3ff 92%); -webkit-background-clip: text; background-clip: text; color: transparent; opacity: 0; transform: translateY(46px) scale(.82); }
-  .intro:is([data-scene="word"], [data-scene="logo"], [data-scene="first"], [data-scene="second"]) .letters span { animation: letterIn 1000ms cubic-bezier(.2,.9,.25,1) calc(var(--i) * 170ms + 150ms) both; }
-  .intro[data-scene="phone"] .letters, .intro[data-scene="land"] .letters { opacity: 0; }
-  .intro:is([data-scene="phone"], [data-scene="land"]) .letters span { opacity: 1; transform: none; }
-  .logo, .intro:is([data-scene="logo"], [data-scene="first"], [data-scene="second"]) .logo { filter: none; }
-  .line { text-shadow: none; }
-  .line span, .intro[data-scene="first"] .line[data-line="first"] span, .intro[data-scene="second"] .line[data-line="second"] span, .intro[data-scene="phone"] .line[data-line="third"] span { filter: none; }
-  .orbits { translate: none; }
-  .intro[data-scene="boot"] .orbits { opacity: .9; }
-  .orbits i:nth-child(n + 2) { display: none; }
-  .shock i { box-shadow: none; }
-  .shock i:nth-child(2) { display: none; }
-  .bloom { width: 90vmax; height: 90vmax; margin: -45vmax 0 0 -45vmax; }
-  .site { -webkit-mask-image: none; mask-image: none; opacity: 1; transform: translateY(-101%); }
-  .intro:is([data-scene="phone"], [data-scene="land"]) .site { animation-name: buildPhone; }
-  .scan { top: -100%; height: 100%; background: linear-gradient(transparent 97%, var(--blue-bright)); box-shadow: none; }
-  .intro:is([data-scene="phone"], [data-scene="land"]) .scan { animation-name: scanPhone; }
-  .glass { display: none; }
-  .body, .intro[data-scene="phone"] .body, .intro[data-scene="land"] .body { box-shadow: 0 0 44px rgba(92,132,255,.4); }
-}
-@keyframes letterIn { from { opacity: 0; transform: translateY(46px) scale(.82); } to { opacity: 1; transform: none; } }
-@keyframes buildPhone { to { transform: none; } }
-@keyframes scanPhone { from { opacity: 1; transform: none; } to { opacity: 1; transform: translateY(100%); } }

@@ -19,13 +19,18 @@ export default function PlanFinder() {
   const action = (plan: (typeof sitePlans)[number], highlighted: boolean) => (
     <ProblemFlowTrigger className={styles.planCta} data-highlight={highlighted} subject={`${plan.name}: ${priceSummary(plan)}`} data-conversion="plan_contact" data-plan-id={plan.id}>{plan.cta} <span aria-hidden="true">→</span></ProblemFlowTrigger>
   );
-  const choose = (plan: PlanId) => setNeed(plan);
+  const choose = (plan: PlanId) => {
+    setNeed(plan);
+    const card = document.getElementById(`plano-${plan}`);
+    card?.focus({ preventScroll: true });
+    card?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
   return (
     <section id="precos" className={styles.section} aria-labelledby="plans-title">
       <div className={styles.shell}>
         <header className={styles.head}>
           <p className={styles.kicker}>Pacotes</p>
-          <h2 id="plans-title">O que o seu negócio precisa fazer?</h2>
+          <h2 id="plans-title">Compare os planos</h2>
           <p><strong>Você vê o site pronto antes de pagar.</strong> Montamos, você testa no seu celular e só então fecha.</p>
         </header>
         <div className={styles.needs} role="group" aria-label="O que você precisa">

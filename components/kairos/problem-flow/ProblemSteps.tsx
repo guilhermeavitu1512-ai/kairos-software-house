@@ -7,7 +7,7 @@ type Props = { answers: ProblemAnswers; update: UpdateAnswer; error: string };
 export function ProblemStep({ answers, update, error }: Props) {
   return <>
     <label className={styles.fieldLabel} htmlFor="flow-problem">Conte em poucas palavras</label>
-    <textarea id="flow-problem" value={answers.problem} onChange={e => update("problem", e.target.value)} maxLength={600} rows={5} required aria-invalid={!!error} aria-describedby="flow-error problem-count" placeholder="Ex.: quero um site para apresentar meus serviços e receber pedidos de orçamento." />
+    <textarea id="flow-problem" value={answers.problem} onChange={e => update("problem", e.target.value)} maxLength={600} rows={5} required aria-invalid={!!error} aria-describedby="flow-error problem-count" placeholder={answers.interest ? "Conte o que sua empresa faz e o que precisa funcionar no site." : "Ex.: quero apresentar meus serviços e receber pedidos de orçamento."} />
     <p id="problem-count" className={styles.hint}>{answers.problem.length} / 600 caracteres</p>
   </>;
 }
