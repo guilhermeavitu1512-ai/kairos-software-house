@@ -18,7 +18,7 @@ export default function Home() {
       <IntroHero />
       <Solutions />
       <ProjectList />
-      <ActionBand title="Vamos encontrar a solução para o seu projeto" cta="Contar meu problema" source="band_projects" />
+      <ActionBand title="Você vê o site pronto antes de pagar." cta="Pedir orçamento" source="band_projects" />
       <Faq />
       <FinalCall />
 
