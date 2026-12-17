@@ -7,7 +7,6 @@ export default function SiteFooter() {
       <nav className={styles.nav} aria-label="Navegação do rodapé">
         <Link href="/#projetos">Projetos</Link>
         <Link href="/#solucoes">Soluções</Link>
-        <Link href="/#precos">Pacotes</Link>
         <Link href="/sobre">Sobre</Link>
         <Link href="/contato">Contato</Link>
         <Link href="/privacidade">Privacidade</Link>
