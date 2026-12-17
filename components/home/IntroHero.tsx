@@ -5,12 +5,12 @@ import HeroShowcase from "./HeroShowcase";
 import IntroParticles from "./IntroParticles";
 import styles from "./IntroHero.module.css";
 
-const PHONE_QUERY = "(max-width: 760px), (pointer: coarse)";
 
 // Runs before hydration so skipped intros never show a black frame.
-// Phones skip the intro: whoever arrives on a phone sees what KAIROS does on the first screen.
+// The intro no longer holds the page: everyone sees the text and the buttons at once (redesign proposal, item 1).
+// The scene code stays below, unused, in case a short non-blocking version comes back.
 
-const skipScript = `try{var d=document.documentElement.dataset;if(location.hash||localStorage.getItem("kairos.intro")||matchMedia("(prefers-reduced-motion: reduce), ${PHONE_QUERY}").matches)d.introSkip="1";else d.introHold="1"}catch(e){document.documentElement.dataset.introSkip="1"}`;
+const skipScript = `try{document.documentElement.dataset.introSkip="1"}catch(e){}`;
 const release = () => { delete document.documentElement.dataset.introHold; };
 
 // Plays once per browser (saved in localStorage); moving between pages inside the site does not replay it either.

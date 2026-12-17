@@ -75,10 +75,10 @@ export default function HeroShowcase({ phoneRef, visible, settled }: { phoneRef:
           <m.span variants={heroItem}>Você fecha.</m.span>
           <m.em variants={heroItem}>Seu site não.</m.em>
         </h1>
-        <m.p className={styles.sub} variants={heroItem}>Receba pedidos e agendamentos até fora do expediente. <br />Site simples por RSites que atendem, agendam e vendem por você, a partir de R$&nbsp;79 + R$&nbsp;29/mês.nbsp;{sitePlans[0].upfront} + RSites que atendem, agendam e vendem por você, a partir de R$&nbsp;79 + R$&nbsp;29/mês.nbsp;{sitePlans[0].monthly}/mês.</m.p>
+        <m.p className={styles.sub} variants={heroItem}>Mostre seus serviços 24 horas por dia. Há planos com agenda ou pedidos.<br />A partir de R$&nbsp;{sitePlans[0].upfront} + R$&nbsp;{sitePlans[0].monthly}/mês.</m.p>
         <m.div className={styles.actions} variants={heroItem}>
           <ProblemFlowTrigger className={styles.primary}>Pedir orçamento <span aria-hidden="true">→</span></ProblemFlowTrigger>
-          <a className={styles.secondary} href="#precos">Comparar planos</a>
+          <a className={styles.secondary} href="#projetos">Ver projetos</a>
         </m.div>
       </m.div>
 
