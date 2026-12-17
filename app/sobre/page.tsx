@@ -14,7 +14,7 @@ export default function AboutPage() {
       <h2>O combinado vem antes do desenvolvimento.</h2>
       <p>A proposta define as páginas, funcionalidades, prazo e revisões do projeto. Domínio próprio e funções novas são tratados separadamente.</p>
       <p>Para conhecer o trabalho, veja as telas e os detalhes dos projetos disponíveis no portfólio.</p>
-      <div className={styles.pageActions}><Link className="button" href="/projetos">Ver projetos →</Link><ProblemFlowTrigger className={styles.link}>Contar meu problema →</ProblemFlowTrigger></div>
+      <div className={styles.pageActions}><Link className="button" href="/projetos">Ver projetos →</Link><ProblemFlowTrigger className={styles.link}>Pedir orçamento →</ProblemFlowTrigger></div>
     </div></section>
     <ProcessSection />
   </main>;

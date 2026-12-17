@@ -40,7 +40,7 @@ export function FinalCall() {
   return (
     <section className={styles.final} aria-labelledby="final-title">
       <h2 id="final-title">O próximo cliente<br />pode ser seu.</h2>
-      <ProblemFlowTrigger className={styles.finalCta}>Quero o meu site <span aria-hidden="true">→</span></ProblemFlowTrigger>
+      <ProblemFlowTrigger className={styles.finalCta}>Pedir orçamento <span aria-hidden="true">→</span></ProblemFlowTrigger>
       <a href={buildWhatsAppUrl()} target="_blank" rel="noopener noreferrer" data-conversion="whatsapp_open" data-source="footer">Prefiro ir direto ao WhatsApp ↗</a>
     </section>
   );

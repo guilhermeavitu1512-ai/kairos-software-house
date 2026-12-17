@@ -16,6 +16,6 @@ export default function KairosCase() {
    ["Movimento", "Transições da seção Memphis acompanham a rolagem. Há uma alternativa em SVG e suporte à preferência por movimento reduzido."],
    ["Entrega", "Portfólio, comparação de planos e resumo em três etapas. O visitante revisa a mensagem antes de continuar no WhatsApp."]
   ].map(([title,text])=><section key={title}><h2>{title}</h2><p>{text}</p></section>)}</div>
-  <ProblemFlowTrigger className={styles.link}>Contar meu problema →</ProblemFlowTrigger>
+  <ProblemFlowTrigger className={styles.link}>Pedir orçamento →</ProblemFlowTrigger>
  </div></main>;
 }
